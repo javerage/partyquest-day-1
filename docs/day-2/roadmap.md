@@ -8,6 +8,8 @@ Trabaja en la aplicación con la que cerraste D1. No clones el starter encima de
 
 Los bloques de esta guía identifican el sistema operativo y la terminal antes del código. Usa solo el bloque correspondiente: **Windows — PowerShell**, **Windows — CMD** o **macOS/Linux/WSL — Bash o Zsh**. Windows Terminal puede abrir PowerShell o CMD; fíjate en cuál estás usando. WSL usa el bloque Bash/Zsh. Los pasos con sintaxis PowerShell (`$env:`, `Join-Path`, `$LASTEXITCODE`) requieren PowerShell; no los pegues en CMD. Los comandos que solo invocan npm pueden ejecutarse en ambos shells de Windows con `npm.cmd`. Si no hay bloque para tu terminal, pide ayuda al docente en lugar de traducirlo.
 
+Cada comando de comprobación termina con su código de salida: Bash/Zsh lo imprime con `echo $?` y PowerShell con `$LASTEXITCODE`, que debes ejecutar inmediatamente después del comando, pues otro comando intermedio reemplaza ese valor. `0` significa que terminó bien; cualquier otro número indica un fallo. Las fichas ya incluyen la línea para imprimirlo después de cada comando.
+
 ## Trae los archivos del Día 2 a tu proyecto
 
 Descarga el repositorio público como ZIP desde https://github.com/javerage/partyquest-day-1 y descomprímelo en una carpeta separada, o clónalo allí. **Nunca** lo clones dentro de tu proyecto D1 ni sobre él. Por ejemplo, desde la carpeta que contiene tu proyecto:
@@ -80,7 +82,7 @@ Comprueba el resultado listando `docs/day-2` en el proyecto (`Get-ChildItem docs
 
 ## Antes de B1
 
-1. Identifica tu punto de regreso: rama y commit de D1 (`git status --short`, `git rev-parse --short HEAD`). Un hash no guarda cambios sin commit: conserva esos cambios antes de avanzar. No compartas configuración privada ni sobrescribas tu registro D1.
+1. Si usas Git, identifica tu punto de regreso: rama y commit de D1 (`git status --short`, `git rev-parse --short HEAD`). Un hash no guarda cambios sin commit: conserva esos cambios antes de avanzar. No compartas configuración privada ni sobrescribas tu registro D1.
 2. Comprueba la base con `npm test`, `npm run typecheck` y `npm run build` desde la raíz (en PowerShell, `npm.cmd`). No necesitas una clave real para esas pruebas. Si fallan, registra el comando y el error y revisa D1, no adaptes B1 al fallo.
 3. Contrasta dos señales en D1: el cuerpo de `POST /api/chat` contiene solo `message`, y al recargar no reaparecen los mensajes. Si ya persisten, detente: puede que hayas abierto una copia más avanzada.
 4. Confirma que tienes `api/data/places.json`, `api/data/corpus/lugares-valladolid.md` y `.agents/skills/partyquest-place-contribution/`. El índice **no** forma parte de la entrada: lo construirás en B3.
@@ -88,21 +90,39 @@ Comprueba el resultado listando `docs/day-2` en el proyecto (`Get-ChildItem docs
 
 ## Punto de partida
 
+Git se recomienda, pero no es requisito. Si trabajas desde un ZIP sin Git o tu carpeta no tiene un repositorio que funcione, registra «Commit omitido: sin Git» y continúa sin los pasos de Git. Sin Git no tendrás un diff ni un punto de regreso; no inicialices ni repares un repositorio durante una ficha.
+
 Antes de empezar la primera ficha del Día 2, confirma tu identidad local de Git. Revisa `git config user.name` y `git config user.email`; si alguno está vacío, configúralo con tu nombre y correo elegidos (`git config user.name "Tu nombre"` y `git config user.email "tu-correo@example.com"`). Después comprueba que `.env` está ignorado: `git check-ignore .env` debe imprimir `.env`. Si no lo imprime, detente y pide ayuda; no hagas el commit.
 
 Sigue el checklist de abajo y guarda el estado de D1 con `git commit -m "D1 completo"` si hay cambios de D1 sin registrar. Si el estado ya está en un commit, anota su identificador. Si ya avanzaste en D2 sin commits, guarda el estado actual con un mensaje que describa lo que incluye; no lo etiquetes como D1 ni lo uses como base de fichas ya implementadas.
 
+Si vas a delegar commits, comprueba tu rama con `git branch --show-current` antes de B1. Si ya estás en una rama de trabajo, consérvala. Si estás en la rama principal (por ejemplo, `main`), crea tú una rama una sola vez con `git switch -c day-2` (elige otro nombre si ya existe). Si no aparece un nombre de rama, aclara el estado antes de delegar.
+
 ### Guardar un punto de control
 
-Después de comprobar una ficha, guarda tú el resultado. Los comandos son los mismos en PowerShell y macOS/Linux; ejecútalos desde la raíz:
+Después de cerrar y revisar la ficha, puedes hacer el commit tú (recomendado) o delegarlo con el prompt de abajo. Si trabajas sin Git, omite este punto de control.
+
+**Commit manual.** Los comandos son los mismos en PowerShell y macOS/Linux; ejecútalos desde la raíz:
 
 1. Ejecuta `git status --short`. No prepares archivos `.env` reales, credenciales, notas privadas, índices generados ni cambios ajenos a la ficha. Si ves un secreto ya preparado o versionado, detente y pide ayuda.
 2. Usa `git add --` seguido de las rutas exactas que revisaste. Comprueba los archivos preparados con `git diff --cached --name-only` y revisa su contenido localmente antes de confirmar. No pegues el diff en el chat.
 3. Si solo están preparados los cambios esperados, ejecuta el `git commit -m` que indica la ficha y anota el resultado de `git rev-parse --short HEAD` en tu registro. Si la ficha fue solo una comprobación y no hay cambios que guardar, registra el commit actual; no crees un commit vacío.
 
-El commit queda en tu computadora y es el punto de partida para la siguiente ficha. No necesitas conectar un remoto ni hacer push. El agente no hace el commit por ti.
+**Commit delegado (opcional).** El prompt 2 no autoriza commits. Después de revisar el informe y los cambios, reemplaza los campos entre `< >` y pega este prompt en un mensaje aparte:
 
-Git es lo recomendado, pero no un requisito para hacer las fichas. Si trabajas desde un ZIP o tu carpeta no tiene un repositorio que funcione, no podrás revisar el diff ni volver atrás: pide al agente que no use Git, registra tus resultados («Commit omitido: sin Git») y continúa. No repares ni inicialices un repositorio durante una ficha.
+```text
+Ya cerré y revisé la ficha <ID>. Autorizo un commit local en la rama <rama>,
+con el mensaje «<mensaje de la ficha>» y solo los cambios revisados en <rutas exactas>.
+Antes de preparar archivos, comprueba la rama, el estado y qué cambios
+quedarían incluidos. Si la rama no coincide, estás en la rama principal,
+hay cambios preparados ajenos a la ficha o una ruta mezcla cambios que no
+puedes atribuir con certeza a esta ficha, detente sin modificar el índice.
+No incluyas .env reales, credenciales, notas privadas ni índices generados.
+No hagas un commit vacío. Si haces el commit, informa su identificador.
+No cambies de rama, no hagas push ni inicies la ficha siguiente.
+```
+
+El commit queda en tu computadora. No requiere un remoto, una cuenta ni credenciales remotas. Hacer push no forma parte de la ficha ni de este punto de control.
 
 ## Una ficha a la vez
 

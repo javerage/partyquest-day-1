@@ -66,7 +66,7 @@ El turno `results` guarda `shownPlaceIds`: hasta tres IDs del catálogo en el or
    shownPlaceIds, su validación y la migración a version 2, y mantén las
    comprobaciones en verde. Conserva B4 y nunca uses mis conversaciones reales.
    Si aparece una decisión de migración no acordada, detente. No llames a
-   proveedores reales. No hagas commits ni push. Informa archivos, comandos,
+   proveedores reales. No hagas commit ni push durante esta ficha. Informa archivos, comandos,
    resultados y comprobaciones no ejecutadas, y detente antes de la siguiente
    ficha.
 
@@ -81,10 +81,14 @@ El turno `results` guarda `shownPlaceIds`: hasta tres IDs del catálogo en el or
 
 6. **Comprueba tú**, desde la raíz. Con la API en marcha (`npm.cmd run dev:api`), envía un historial con `shownPlaceIds` en un turno que no es `results`; es inválido y no llega a Groq:
 
+   Después de cada comando aparece un número: es su código de salida. `0` significa que terminó bien; cualquier otro número, que falló. Anota cada código por separado.
+
    **Windows — PowerShell:**
    ```powershell
    npm.cmd test
+   $LASTEXITCODE
    npm.cmd run typecheck
+   $LASTEXITCODE
    $body = Join-Path $env:TEMP "partyquest-chat.json"
    $prefs = '{"zone":null,"budget":null,"groupSize":null,"wantsFood":null,"nearMe":null}'
    [IO.File]::WriteAllText($body, '{"message":"Hola","history":[{"user":"Hola","pachi":{"kind":"conversation","text":"Hola","question":null,"applied":' + $prefs + ',"shownPlaceIds":["la-mula"]}}],"writtenZone":null,"preferences":' + $prefs + ',"location":null}')
@@ -93,7 +97,10 @@ El turno `results` guarda `shownPlaceIds`: hasta tres IDs del catálogo en el or
 
    **macOS/Linux/WSL — Bash o Zsh:**
    ```bash
-   npm test && npm run typecheck
+   npm test
+   echo $?
+   npm run typecheck
+   echo $?
    curl -i -X POST http://127.0.0.1:8787/api/chat -H "Content-Type: application/json" -d '{"message":"Hola","history":[{"user":"Hola","pachi":{"kind":"conversation","text":"Hola","question":null,"applied":{"zone":null,"budget":null,"groupSize":null,"wantsFood":null,"nearMe":null},"shownPlaceIds":["la-mula"]}}],"writtenZone":null,"preferences":{"zone":null,"budget":null,"groupSize":null,"wantsFood":null,"nearMe":null},"location":null}'
    ```
 
@@ -131,7 +138,7 @@ El turno `results` guarda `shownPlaceIds`: hasta tres IDs del catálogo en el or
    - Los resultados guardados antes de esta ficha no tienen lista: una referencia a ellos pedirá aclaración. Es esperado.
    - Si vuelves a una versión anterior de tu interfaz, el documento `version: 2` se tratará como incompatible.
 
-7. Anota: «N → M pruebas; RED observado en: …; sin RED en: …; RED no observado: …; v1 → v2 (mensajes, `compact.text`, zona y preferencias conservados): …; turno no `results` (respuesta HTTP): …». Si todo pasó, sigue el [checklist de Git](roadmap.md#guardar-un-punto-de-control) y haz tú el commit local: `git commit -m "D2·B4a.1 Lista mostrada y documento v2"`. Detente aquí.
+7. Anota: «N → M pruebas; RED observado en: …; sin RED en: …; RED no observado: …; v1 → v2 (mensajes, `compact.text`, zona y preferencias conservados): …; turno no `results` (respuesta HTTP): …». Si todo pasó, sigue el [checklist de Git](roadmap.md#guardar-un-punto-de-control) para hacer o delegar el commit local con este mensaje: `git commit -m "D2·B4a.1 Lista mostrada y documento v2"`. Detente aquí.
 
 ---
 
@@ -185,8 +192,7 @@ La salida de interpretación agrega el campo obligatorio `reference`: `null` o `
    Escribe primero las pruebas públicas con Groq y Cohere simulados y observa
    que fallen; después implementa reference, su validación, la resolución y
    place_reference, y mantén las comprobaciones en verde. Conserva B4 y las
-   pruebas de B4. No llames a proveedores reales ni toques la interfaz. No
-   hagas commits ni push. Informa archivos, comandos, resultados, contenido de
+   pruebas de B4. No llames a proveedores reales ni toques la interfaz. No hagas commit ni push durante esta ficha. Informa archivos, comandos, resultados, contenido de
    las llamadas simuladas y comprobaciones no ejecutadas, y detente.
 
    Si escribes una prueba para esta ficha, guarda la salida completa de la
@@ -200,15 +206,22 @@ La salida de interpretación agrega el campo obligatorio `reference`: `null` o `
 
 6. **Comprueba tú**, desde la raíz:
 
+   Después de cada comando aparece un número: es su código de salida. `0` significa que terminó bien; cualquier otro número, que falló. Anota cada código por separado.
+
    **Windows — PowerShell:**
    ```powershell
    npm.cmd test --workspace api
+   $LASTEXITCODE
    npm.cmd run typecheck
+   $LASTEXITCODE
    ```
 
    **macOS/Linux/WSL — Bash o Zsh:**
    ```bash
-   npm test --workspace api && npm run typecheck
+   npm test --workspace api
+   echo $?
+   npm run typecheck
+   echo $?
    ```
 
    **Resultado esperado:**
@@ -225,7 +238,7 @@ La salida de interpretación agrega el campo obligatorio `reference`: `null` o `
    - Las pruebas simuladas fijan qué devuelve el modelo; no muestran si el modelo real entiende bien «el segundo». Eso es D2·B4a.4.
    - El ID va en el historial porque el modelo lo necesita para indicar un `place`; nunca van precios ni distancias.
 
-7. Anota: «N → M pruebas; RED observado en: …; sin RED en: …; RED no observado: …; `place_reference`: …; `shown`: …». Si todo pasó, sigue el [checklist de Git](roadmap.md#guardar-un-punto-de-control) y haz tú el commit local: `git commit -m "D2·B4a.2 Referencia y resolución"`. Detente aquí.
+7. Anota: «N → M pruebas; RED observado en: …; sin RED en: …; RED no observado: …; `place_reference`: …; `shown`: …». Si todo pasó, sigue el [checklist de Git](roadmap.md#guardar-un-punto-de-control) para hacer o delegar el commit local con este mensaje: `git commit -m "D2·B4a.2 Referencia y resolución"`. Detente aquí.
 
 ---
 
@@ -282,7 +295,7 @@ A3: una continuación conserva preferencias y limita el contexto a la lista vige
    mostradas, el aviso de lugares que ya no cumplen, la referencia sin
    pregunta, el avance de página y la instrucción, y mantén las comprobaciones
    en verde. Conserva B4 y D2·B4a.2. No llames a proveedores reales ni toques
-   la interfaz. No hagas commits ni push. Informa archivos, comandos,
+   la interfaz. No hagas commit ni push durante esta ficha. Informa archivos, comandos,
    resultados y comprobaciones no ejecutadas, y detente.
 
    Si escribes una prueba para esta ficha, guarda la salida completa de la
@@ -296,15 +309,22 @@ A3: una continuación conserva preferencias y limita el contexto a la lista vige
 
 6. **Comprueba tú**, desde la raíz:
 
+   Después de cada comando aparece un número: es su código de salida. `0` significa que terminó bien; cualquier otro número, que falló. Anota cada código por separado.
+
    **Windows — PowerShell:**
    ```powershell
    npm.cmd test --workspace api
+   $LASTEXITCODE
    npm.cmd run typecheck
+   $LASTEXITCODE
    ```
 
    **macOS/Linux/WSL — Bash o Zsh:**
    ```bash
-   npm test --workspace api && npm run typecheck
+   npm test --workspace api
+   echo $?
+   npm run typecheck
+   echo $?
    ```
 
    **Resultado esperado:**
@@ -320,7 +340,7 @@ A3: una continuación conserva preferencias y limita el contexto a la lista vige
    - Con la regla de avance de página, «gracias» después de una lista muestra la página siguiente. Es un límite conocido del contrato.
    - La lista solo cubre la ventana de seis intercambios: una página más antigua puede volver a mostrarse.
 
-7. Anota: «N → M pruebas; RED observado en: …; sin RED en: …; RED no observado: …; regresión B4: …». Si todo pasó, sigue el [checklist de Git](roadmap.md#guardar-un-punto-de-control) y haz tú el commit local: `git commit -m "D2·B4a.3 Continuaciones y otras opciones"`. Detente aquí.
+7. Anota: «N → M pruebas; RED observado en: …; sin RED en: …; RED no observado: …; regresión B4: …». Si todo pasó, sigue el [checklist de Git](roadmap.md#guardar-un-punto-de-control) para hacer o delegar el commit local con este mensaje: `git commit -m "D2·B4a.3 Continuaciones y otras opciones"`. Detente aquí.
 
 ---
 
@@ -360,8 +380,7 @@ La interfaz no cambia: los seguimientos se ven en las burbujas existentes. Mensa
    Autorizo únicamente la evaluación real D2·B4a.4 con mi cuenta de Groq y el
    número de llamadas que aprobamos. Antes de llamar, registra en mi registro
    personal las preguntas, lo esperado y el umbral, y no los cambies después.
-   No reintentes, no cambies código, no instales dependencias y no hagas
-   commits. Usa las claves solo desde el entorno del backend y no las
+   No reintentes, no cambies código, no instales dependencias y no hagas commit ni push durante esta ficha. Usa las claves solo desde el entorno del backend y no las
    imprimas. Informa por pregunta lo que entendió Pachi, si respondió, aclaró
    o buscó, si cumple lo esperado y el consumo informado. Si no puedes
    comprobar alguna autorización, detente y reporta «No evaluado».
@@ -385,4 +404,4 @@ La interfaz no cambia: los seguimientos se ven en las burbujas existentes. Mensa
    - En la evaluación del taller, el modelo real no alcanzó el umbral: puede responder sobre un lugar que la persona no eligió. Si te pasa, es un hallazgo que se registra, no un error de tu código.
    - HTTP 200 no significa que Pachi entendió bien.
 
-7. Anota por pregunta lo esperado, lo obtenido y si pasa, o «No evaluado», y la revisión visual. Si todo pasó, sigue el [checklist de Git](roadmap.md#guardar-un-punto-de-control) y haz tú el commit local: `git commit -m "D2·B4a.4 Revisión y evaluación real"`. Detente aquí. Siguiente bloque: [B5](b5.md).
+7. Anota por pregunta lo esperado, lo obtenido y si pasa, o «No evaluado», y la revisión visual. Si todo pasó, sigue el [checklist de Git](roadmap.md#guardar-un-punto-de-control) para hacer o delegar el commit local con este mensaje: `git commit -m "D2·B4a.4 Revisión y evaluación real"`. Detente aquí. Siguiente bloque: [B5](b5.md).

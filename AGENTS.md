@@ -18,6 +18,12 @@ Trabaja únicamente en la ficha que la persona estudiante autorice explícitamen
 - Las credenciales se leen solo en el servidor. Nunca las pongas en código, frontend, peticiones del navegador, fixtures, logs, capturas, respuestas ni documentación. `.env` local no es cifrado y debe estar ignorado; `.env.example` usa únicamente valores falsos.
 - No agregues comportamiento futuro D2/D3 a D1. No instales software, accedas a cuentas, llames proveedores o despliegues sin autorización explícita.
 
+## Punto de control local (D2)
+
+- La autorización para implementar o verificar una ficha no incluye hacer commit ni push. Detente al entregar el informe de la ficha.
+- Tras el cierre y la revisión, puedes crear un commit local únicamente con una autorización nueva, en un mensaje aparte, que indique ficha, rama, mensaje y rutas exactas. Sigue [Guardar un punto de control](docs/day-2/roadmap.md#guardar-un-punto-de-control). Si el alcance no está claro o hay cambios preparados ajenos, no modifiques el índice ni hagas el commit.
+- Esa autorización no permite iniciar otra ficha, cambiar de rama, hacer push ni acceder a cuentas o credenciales remotas.
+
 ## Informe de cierre
 
 Indica archivos, comandos exactos, códigos de salida, resultados y fallos; separa pruebas simuladas de conectividad real. Enumera pruebas no ejecutadas y evidencia aún pendiente. La persona estudiante decide el estado del roadmap tras revisar la evidencia. Detente antes del siguiente incremento.
