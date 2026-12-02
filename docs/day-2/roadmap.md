@@ -26,7 +26,11 @@ Con ZIP, usa el nombre de la carpeta que creó la extracción. En los comandos s
 ```powershell
 $fuente = "..\partyquest-day-1-descarga"
 $proyecto = "."
-$rutas = @("docs/day-2", "api/data", ".agents/skills/partyquest-place-contribution")
+$rutas = @(
+  "docs/day-2",
+  "api/data",
+  ".agents/skills/partyquest-place-contribution"
+)
 foreach ($ruta in $rutas) {
   Get-ChildItem (Join-Path $fuente $ruta) -File -Recurse | ForEach-Object {
     $relativa = $_.FullName.Substring((Resolve-Path $fuente).Path.Length + 1)

@@ -35,8 +35,13 @@ Define y ejecuta los scripts desde el directorio de la API:
 
 **macOS/Linux/WSL — shell POSIX (Bash/Zsh):**
 ```sh
-npm run index:build -- --catalog ./data/places.json --corpus ./data/corpus/lugares-valladolid.md --output ./data/places-index.json
-npm run index:query -- --catalog ./data/places.json --corpus ./data/corpus/lugares-valladolid.md --index ./data/places-index.json --text "¿Dónde puedo probar tamales cocinados a leña?"
+CAT=./data/places.json
+COR=./data/corpus/lugares-valladolid.md
+IDX=./data/places-index.json
+npm run index:build -- --catalog "$CAT" --corpus "$COR" --output "$IDX"
+Q="¿Dónde puedo probar tamales cocinados a leña?"
+npm run index:query -- --catalog "$CAT" --corpus "$COR" \
+  --index "$IDX" --text "$Q"
 ```
 
 `index:build` requiere `--catalog`, `--corpus`, `--output`; `index:query` requiere `--catalog`, `--corpus`, `--index`, `--text`. Las rutas son explícitas, relativas al directorio de trabajo; se admiten espacios si el argumento se pasa completo. No hay rutas implícitas. `--help` como único argumento en cualquiera muestra uso, opciones, configuración y códigos de salida, termina con 0 y no lee entradas ni llama al proveedor. La ayuda advierte que cada ejecución puede consumir cuota.

@@ -90,9 +90,45 @@ El turno `results` guarda `shownPlaceIds`: hasta tres IDs del catálogo en el or
    npm.cmd run typecheck
    $LASTEXITCODE
    $body = Join-Path $env:TEMP "partyquest-chat.json"
-   $prefs = '{"zone":null,"budget":null,"groupSize":null,"wantsFood":null,"nearMe":null}'
-   [IO.File]::WriteAllText($body, '{"message":"Hola","history":[{"user":"Hola","pachi":{"kind":"conversation","text":"Hola","question":null,"applied":' + $prefs + ',"shownPlaceIds":["la-mula"]}}],"writtenZone":null,"preferences":' + $prefs + ',"location":null}')
-   curl.exe -i -X POST http://127.0.0.1:8787/api/chat -H "Content-Type: application/json" --data-binary "@$body"
+   $json = @'
+   {
+     "message": "Hola",
+     "history": [
+       {
+         "user": "Hola",
+         "pachi": {
+           "kind": "conversation",
+           "text": "Hola",
+           "question": null,
+           "applied": {
+             "zone": null,
+             "budget": null,
+             "groupSize": null,
+             "wantsFood": null,
+             "nearMe": null
+           },
+           "shownPlaceIds": [
+             "la-mula"
+           ]
+         }
+       }
+     ],
+     "writtenZone": null,
+     "preferences": {
+       "zone": null,
+       "budget": null,
+       "groupSize": null,
+       "wantsFood": null,
+       "nearMe": null
+     },
+     "location": null
+   }
+   '@
+   [IO.File]::WriteAllText($body, $json)
+   $url = "http://127.0.0.1:8787/api/chat"
+   curl.exe -i -X POST $url `
+     -H "Content-Type: application/json" `
+     --data-binary "@$body"
    ```
 
    **macOS/Linux/WSL — Bash o Zsh:**
@@ -101,7 +137,42 @@ El turno `results` guarda `shownPlaceIds`: hasta tres IDs del catálogo en el or
    echo $?
    npm run typecheck
    echo $?
-   curl -i -X POST http://127.0.0.1:8787/api/chat -H "Content-Type: application/json" -d '{"message":"Hola","history":[{"user":"Hola","pachi":{"kind":"conversation","text":"Hola","question":null,"applied":{"zone":null,"budget":null,"groupSize":null,"wantsFood":null,"nearMe":null},"shownPlaceIds":["la-mula"]}}],"writtenZone":null,"preferences":{"zone":null,"budget":null,"groupSize":null,"wantsFood":null,"nearMe":null},"location":null}'
+   URL=http://127.0.0.1:8787/api/chat
+   BODY='{
+     "message": "Hola",
+     "history": [
+       {
+         "user": "Hola",
+         "pachi": {
+           "kind": "conversation",
+           "text": "Hola",
+           "question": null,
+           "applied": {
+             "zone": null,
+             "budget": null,
+             "groupSize": null,
+             "wantsFood": null,
+             "nearMe": null
+           },
+           "shownPlaceIds": [
+             "la-mula"
+           ]
+         }
+       }
+     ],
+     "writtenZone": null,
+     "preferences": {
+       "zone": null,
+       "budget": null,
+       "groupSize": null,
+       "wantsFood": null,
+       "nearMe": null
+     },
+     "location": null
+   }'
+   curl -i -X POST "$URL" \
+     -H "Content-Type: application/json" \
+     -d "$BODY"
    ```
 
    **Comprueba la migración sin enviar mensajes.** Abre la aplicación en un perfil de navegador de prueba sin datos que quieras conservar. En **DevTools → Console**, carga este documento ficticio v1:

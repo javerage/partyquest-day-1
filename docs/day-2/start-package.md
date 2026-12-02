@@ -106,13 +106,17 @@ Crea tu registro desde [la plantilla](progress-template.md) si aún no lo tienes
 **Windows — PowerShell:**
 ```powershell
 New-Item -ItemType Directory -Force notes | Out-Null
-if (-not (Test-Path notes\day-2-progress.md)) { Copy-Item docs\day-2\progress-template.md notes\day-2-progress.md }
+if (-not (Test-Path notes\day-2-progress.md)) {
+  Copy-Item docs\day-2\progress-template.md notes\day-2-progress.md
+}
 ```
 
 **macOS/Linux/WSL — Bash o Zsh:**
 ```bash
 mkdir -p notes
-[ -e notes/day-2-progress.md ] || cp docs/day-2/progress-template.md notes/day-2-progress.md
+if [ ! -e notes/day-2-progress.md ]; then
+  cp docs/day-2/progress-template.md notes/day-2-progress.md
+fi
 ```
 
 En la fila **Entrada D1** indica «Paquete de inicio D2», versión o hash del ZIP si lo tienes, sistema operativo, commit local de partida y resultados reales de los pasos 3–6. Distingue lo aprobado, lo fallido y lo no evaluado. Si creaste un commit local, será distinto del commit de origen del paquete. Con la base comprobada, continúa con [B1.1, primera ficha del bloque 1](b1.md).

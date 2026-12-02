@@ -129,7 +129,8 @@ dice que […]. Mantén el resto del alcance de la ficha.
 
 **Windows — PowerShell:**
 ```powershell
-Get-ChildItem -Recurse -Include *.ts,*.tsx api\src, frontend\src | Select-String -Pattern 'TODO\(D1.B2\.2\)'
+Get-ChildItem -Recurse -Include *.ts,*.tsx api\src, frontend\src |
+  Select-String -Pattern 'TODO\(D1.B2\.2\)'
 ```
 
 En macOS/Linux: `grep -rn "TODO(D1·B2.2)" api/src frontend/src`. Si no imprime nada, esa ficha ya no tiene trabajo pendiente. B5.1 y B6.3 no tienen `TODO`: se reconocen por su registro de avance.
@@ -383,17 +384,27 @@ Comprueba las [skills del proyecto](../onboarding/skills.md) antes de solicitar 
    ```powershell
    $body = Join-Path $env:TEMP "partyquest-chat.json"
    [IO.File]::WriteAllText($body, '{"message":"Hola, Pachi"}')
-   curl.exe -i -X POST http://127.0.0.1:8787/api/chat -H "Content-Type: application/json" --data-binary "@$body"
+   $url = "http://127.0.0.1:8787/api/chat"
+   curl.exe -i -X POST $url `
+     -H "Content-Type: application/json" `
+     --data-binary "@$body"
    [IO.File]::WriteAllText($body, '{"message":"Hola","history":[]}')
-   curl.exe -i -X POST http://127.0.0.1:8787/api/chat -H "Content-Type: application/json" --data-binary "@$body"
+   curl.exe -i -X POST $url `
+     -H "Content-Type: application/json" `
+     --data-binary "@$body"
    ```
 
    En macOS/Linux:
 
    **macOS/Linux/WSL — Bash o Zsh:**
    ```bash
-   curl -i -X POST http://127.0.0.1:8787/api/chat -H "Content-Type: application/json" -d '{"message":"Hola, Pachi"}'
-   curl -i -X POST http://127.0.0.1:8787/api/chat -H "Content-Type: application/json" -d '{"message":"Hola","history":[]}'
+   URL=http://127.0.0.1:8787/api/chat
+   curl -i -X POST "$URL" \
+     -H "Content-Type: application/json" \
+     -d '{"message":"Hola, Pachi"}'
+   curl -i -X POST "$URL" \
+     -H "Content-Type: application/json" \
+     -d '{"message":"Hola","history":[]}'
    ```
 
    **Resultado esperado:**
@@ -480,7 +491,8 @@ Comprueba las [skills del proyecto](../onboarding/skills.md) antes de solicitar 
    npm.cmd test --workspace api
    npm.cmd run typecheck
    npm.cmd run build
-   Get-ChildItem -Recurse -File frontend\dist | Select-String -Pattern "GROQ","gsk_" -List
+   Get-ChildItem -Recurse -File frontend\dist |
+     Select-String -Pattern "GROQ","gsk_" -List
    ```
 
    Los tres primeros terminan con `$LASTEXITCODE` igual a `0`; el último **no debe mostrar nada**: ni la clave ni su nombre llegan al bundle del navegador. En macOS/Linux, el último es `grep -rlE "GROQ|gsk_" frontend/dist`.
@@ -491,7 +503,10 @@ Comprueba las [skills del proyecto](../onboarding/skills.md) antes de solicitar 
    ```powershell
    $body = Join-Path $env:TEMP "partyquest-chat.json"
    [IO.File]::WriteAllText($body, '{"message":"Hola, Pachi"}')
-   curl.exe -i -X POST http://127.0.0.1:8787/api/chat -H "Content-Type: application/json" --data-binary "@$body"
+   $url = "http://127.0.0.1:8787/api/chat"
+   curl.exe -i -X POST $url `
+     -H "Content-Type: application/json" `
+     --data-binary "@$body"
    curl.exe -i http://127.0.0.1:8787/api/health
    ```
 
