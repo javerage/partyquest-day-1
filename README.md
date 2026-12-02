@@ -4,7 +4,7 @@
 
 La pantalla y la estructura inicial del proyecto ya están preparadas para que puedas concentrarte en los ejercicios. Tú conectarás el chat, aprenderás a manejar sus respuestas y comprobarás su funcionamiento, paso a paso junto con el instructor.
 
-**Día 2: material preparado para ensayo por bloques.** Si ya terminaste D1, continúa con tu aplicación resuelta en [Entrada al Día 2](docs/day-2/roadmap.md). Si empiezas desde cero, sigue la preparación de abajo.
+**¿Ya terminaste D1?** Continúa en [Entrada al Día 2](docs/day-2/roadmap.md) con tu aplicación resuelta. Si empiezas desde cero, sigue la preparación de abajo.
 
 ## Empieza aquí
 
@@ -21,9 +21,9 @@ La guía de preparación termina con una lista de comprobación y el enlace a B1
 
 ### Elige los comandos de tu terminal
 
-Cada bloque de comandos indica **sistema operativo y terminal** antes del código. Copia únicamente el bloque que coincida con tu terminal: **Windows — PowerShell**, **Windows — Símbolo del sistema (CMD)** o **macOS/Linux/WSL — Bash o Zsh**. Windows Terminal puede abrir PowerShell o CMD; revisa cuál indica la pestaña. WSL usa el bloque Bash/Zsh.
+Cada bloque de comandos indica **sistema operativo y terminal** antes del código. Copia únicamente el bloque que coincida con tu terminal: **Windows — PowerShell**, **Windows — Símbolo del sistema (CMD)** o **macOS/Linux/WSL — Bash o Zsh**. Windows Terminal es la aplicación de terminal: revisa si la pestaña abierta dice PowerShell o CMD. WSL usa el bloque Bash/Zsh.
 
-En instrucciones que solo ejecutan npm, Windows puede usar `npm.cmd` tanto en PowerShell como en CMD. Si un bloque usa sintaxis propia de PowerShell (por ejemplo, `$env:`, `Join-Path` o `$LASTEXITCODE`), no la pegues en CMD ni intentes traducirla: abre PowerShell. Los bloques Bash/Zsh tampoco son comandos de CMD.
+En instrucciones que solo ejecutan npm, Windows puede usar `npm.cmd` tanto en PowerShell como en CMD. Si un bloque usa sintaxis propia de PowerShell (por ejemplo, `$env:`, `Join-Path` o `$LASTEXITCODE`), no la pegues en CMD ni intentes traducirla: abre PowerShell. Los bloques de Bash/Zsh tampoco son comandos de CMD.
 
 El acceso al modelo de **OpenCode** se prepara en la etapa 1. La clave de **Groq para PartyQuest** se configura al llegar a B2.3. Cohere y Vercel corresponden a etapas posteriores: no necesitas preparar esas cuentas para comenzar D1.
 

@@ -129,8 +129,8 @@ dice que […]. Mantén el resto del alcance de la ficha.
 
 **Windows — PowerShell:**
 ```powershell
-Get-ChildItem -Recurse -Include *.ts,*.tsx api\src, frontend\src |
-  Select-String -Pattern 'TODO\(D1.B2\.2\)'
+Get-ChildItem -Recurse -Include *.ts,*.tsx api\src, frontend\src `
+  | Select-String -Pattern 'TODO\(D1.B2\.2\)'
 ```
 
 En macOS/Linux: `grep -rn "TODO(D1·B2.2)" api/src frontend/src`. Si no imprime nada, esa ficha ya no tiene trabajo pendiente. B5.1 y B6.3 no tienen `TODO`: se reconocen por su registro de avance.
@@ -393,8 +393,6 @@ Comprueba las [skills del proyecto](../onboarding/skills.md) antes de solicitar 
      -H "Content-Type: application/json" `
      --data-binary "@$body"
    ```
-
-   En macOS/Linux:
 
    **macOS/Linux/WSL — Bash o Zsh:**
    ```bash
